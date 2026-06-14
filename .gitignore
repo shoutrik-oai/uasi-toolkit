@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local working files
+.venv/
+.env
+
+# Auto-downloaded reference cache (set UASI_AUDIT_CACHE to relocate)
+.cache/
+
+# Per-user IDE
+.vscode/
+.idea/
+.DS_Store
