@@ -1,4 +1,4 @@
-"""Top-level CLI entry point: `audio-usai [audit|mimic] <subcommand>`."""
+"""Top-level CLI entry point: `uasi-toolkit [audit|mimic] <subcommand>`."""
 from __future__ import annotations
 
 import json
@@ -11,9 +11,9 @@ from . import __version__
 
 
 @click.group()
-@click.version_option(version=__version__, prog_name="audio-usai")
+@click.version_option(version=__version__, prog_name="uasi-toolkit")
 def main() -> None:
-    """audio-usai — User-Audio Simulator Index toolkit.
+    """uasi-toolkit — User-Audio Simulator Index toolkit.
 
     Two subcommand groups:
 
@@ -56,15 +56,16 @@ def audit_cmd(sim_manifest: Path, reference: Path | None, out: Path,
     """Audit a synthetic-voice user simulator against real-audio reference.
 
     Run:
-        audio-usai audit --sim ./my_simulator/manifest.json
+        uasi audit --sim ./my_simulator/manifest.json
 
-    The audit takes ~25 minutes on a laptop CPU for a 50-clip simulator
-    audited against a 50-clip reference.
+    On a laptop CPU the audit takes roughly 5 minutes for a 50-clip
+    simulator audited against a 50-clip reference (Layer-1 signal
+    metrics + Layer-2 VAD ensemble + JSON/text report).
     """
     from . import audit_simulator
 
     if not no_text:
-        click.echo(f"audio-usai {__version__}  [audit]")
+        click.echo(f"uasi-toolkit {__version__}  [audit]")
         click.echo(f"simulator manifest: {sim_manifest}")
         click.echo(f"reference:          {reference or '<auto-download HVB>'}")
         click.echo()
@@ -142,7 +143,7 @@ def mimic_build_cmd(real_ref: Path, template: Path, out_dir: Path) -> None:
     the CLI surface is wired and reports the inputs that would be used.
     """
     click.echo(
-        f"audio-usai {__version__}  [mimic build — pipeline pending sessions 33-34]"
+        f"uasi-toolkit {__version__}  [mimic build — pipeline pending sessions 33-34]"
     )
     click.echo(f"real reference: {real_ref}")
     click.echo(f"template set:   {template}")

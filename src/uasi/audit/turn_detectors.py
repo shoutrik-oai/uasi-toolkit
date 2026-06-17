@@ -8,7 +8,7 @@ Currently exposes one detector:
         smart-turn backend is installed.
 
 Backend: Pipecat's ``LocalSmartTurnAnalyzerV3`` (audio-grounded). If a future
-release of audio-usai ships a self-contained ONNX runtime for smart-turn we
+release of uasi-toolkit ships a self-contained ONNX runtime for smart-turn we
 can drop the pipecat-ai optional dependency.
 """
 from __future__ import annotations

@@ -1,11 +1,11 @@
-# `audio-usai mimic` — example-conditioned user-audio simulator (design)
+# `uasi mimic` — example-conditioned user-audio simulator (design)
 
 Status: **DESIGN** (Track B session 31). Sessions 32-36 implement; 37 writes
 results.
 
 ## 1. The problem this is solving
 
-Existing user-audio simulators fail the audit (`audio-usai audit` formalises
+Existing user-audio simulators fail the audit (`uasi audit` formalises
 this). Two main families fail in distinct ways:
 
 - **τ-Voice and other TTS-on-scenario simulators**: signal-layer disjoint
@@ -36,7 +36,7 @@ The same pipeline implements both — only the reference set differs.
 ## 3. Inputs
 
 ```
-real_ref_manifest.json     # K real clips (50-100), audio-usai manifest schema
+real_ref_manifest.json     # K real clips (50-100), uasi-toolkit manifest schema
 template_manifest.json     # scenario timeline templates (NT/BIU/etc.) à la τ-Voice
 output_dir/                # where to write the generated wavs + manifest
 ```
@@ -125,7 +125,7 @@ If the real reference is telephony-band (8 kHz, μ-law), apply the same:
 ## 5. Validation
 
 Each iteration of the pipeline produces a candidate dataset. **The success
-criterion is that `audio-usai audit` against the same reference returns:**
+criterion is that `uasi audit` against the same reference returns:**
 
 - `ASFS-disjoint = 0` (Layer 1 signal panel passes)
 - `routing-disjoint = 0` across all 3 VADs (Silero AND WebRTC AND TEN-VAD agree)
@@ -142,7 +142,7 @@ or TEN-VAD, we've overfit to Silero's quirks — iterate.
 | 32 | Profile extractor — extract F0, voicing, MFCC, RMS, noise from K real clips. Verify outputs sensible. |
 | 33 | Profile applier — pitch + RMS + spectral on single tau-voice clip. Verify Layer 1 metrics shift toward real. |
 | 34 | 10-clip prototype pipeline. Generic flavour (HVB reference). |
-| 35 | Pipe prototype output through `audio-usai audit`. Measure Layer 1 + Layer 2 deltas. |
+| 35 | Pipe prototype output through `uasi audit`. Measure Layer 1 + Layer 2 deltas. |
 | 36 | **Scale-or-stop decision.** If Layer 2 improves across all 3 VADs (routing-disjoint→0): scale to 100 clips. Else: fall back to τ-Voice++ noise-overlay-only proposal in the paper. |
 | 37 | Paper §7 update — from proposal to measured contribution if Track B succeeded. |
 

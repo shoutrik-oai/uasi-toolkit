@@ -1,4 +1,4 @@
-"""audio_usai.mimic — example-conditioned user-audio simulator.
+"""uasi.mimic — example-conditioned user-audio simulator.
 
 Public API (lands across sessions 32-36):
     extract_profile(real_ref_manifest) -> Profile

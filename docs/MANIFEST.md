@@ -1,6 +1,6 @@
 # Simulator manifest schema
 
-`audio-usai audit` consumes a JSON manifest pointing at your simulator's WAV
+`uasi audit` consumes a JSON manifest pointing at your simulator's WAV
 clips. The schema is intentionally tiny — only the fields the audit actually
 needs.
 

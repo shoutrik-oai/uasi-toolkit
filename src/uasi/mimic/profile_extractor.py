@@ -238,7 +238,7 @@ def extract_profile(real_ref_manifest_path: str | Path,
     samples_list = manifest.get("samples") or []
     if max_clips is not None:
         samples_list = samples_list[:max_clips]
-    print(f"[audio-usai mimic] profile_extractor on {len(samples_list)} clips...")
+    print(f"[uasi mimic] profile_extractor on {len(samples_list)} clips...")
 
     f0_pooled: list[float] = []
     voicing_per_clip: list[float] = []
@@ -283,7 +283,7 @@ def extract_profile(real_ref_manifest_path: str | Path,
         noise_psd_aligned, noise_freqs, seg_durations_pooled,
         n_clips=len(samples_list),
     )
-    print(f"[audio-usai mimic] profile: n_clips={profile.n_clips_profiled}, "
+    print(f"[uasi mimic] profile: n_clips={profile.n_clips_profiled}, "
           f"f0_median={profile.f0_median_hz}, voicing={profile.voicing_fraction_median}, "
           f"rms_median={profile.rms_frame_median}, "
           f"seg_dur_median={profile.segment_durations_median}, "

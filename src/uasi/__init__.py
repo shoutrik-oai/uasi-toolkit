@@ -1,4 +1,4 @@
-"""audio-usai — User-Audio Simulator Index toolkit.
+"""uasi-toolkit — User-Audio Simulator Index toolkit.
 
 Public API (stable):
     # Audit side
@@ -8,7 +8,7 @@ Public API (stable):
     # Mimic side
     extract_profile(real_ref_manifest, max_clips=None) -> Profile
 
-CLI: `audio-usai [audit|mimic] <subcommand>`. See README for details.
+CLI: `uasi-toolkit [audit|mimic] <subcommand>`. See README for details.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def extract_profile(real_ref_manifest_path, *, max_clips=None):
         max_clips: Optional cap for trial runs.
 
     Returns:
-        A :class:`audio_usai.mimic.profile_extractor.Profile`.
+        A :class:`uasi.mimic.profile_extractor.Profile`.
     """
     from .mimic.profile_extractor import extract_profile as _impl
     return _impl(real_ref_manifest_path, max_clips=max_clips)

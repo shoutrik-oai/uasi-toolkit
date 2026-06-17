@@ -185,3 +185,62 @@ L2_ST_METRICS = {
     "smart_turn_complete_rate":     smart_turn_complete_rate,
     "smart_turn_mean_probability":  smart_turn_mean_probability,
 }
+
+
+# ----------------------------------------------------------------------------
+# Public convenience: one call computes every Layer 2 metric for a clip.
+# Symmetric with layer1_signal.compute_all() so library users can write
+# uniform code across both layers.
+# ----------------------------------------------------------------------------
+
+def compute_all(vad_mask: list[bool], frame_s: float,
+                timeline: Optional[list[dict]] = None,
+                duration_s: Optional[float] = None,
+                smart_turn_predictions: Optional[list[dict]] = None,
+                ) -> dict[str, Optional[float]]:
+    """Compute every Layer 2 metric for a single clip.
+
+    Parameters
+    ----------
+    vad_mask
+        Per-frame boolean VAD speech mask at ``frame_s`` cadence.
+    frame_s
+        Seconds per VAD frame (e.g. 0.02 for 20 ms).
+    timeline
+        Optional ground-truth speech timeline (list of segments with
+        ``kind``, ``start_s``, ``end_s``). GT-conditioned metrics
+        (misfire, recall) return ``None`` if omitted.
+    duration_s
+        Clip duration in seconds. Required for GT-conditioned metrics
+        when ``timeline`` is provided; otherwise inferred from the mask.
+    smart_turn_predictions
+        Optional list of smart-turn per-window dicts. Smart-turn
+        metrics return ``None`` if omitted.
+
+    Returns
+    -------
+    dict[str, Optional[float]]
+        Maps metric name to per-clip value. Names match the per-metric
+        functions exported by this module.
+    """
+    if duration_s is None:
+        duration_s = len(vad_mask) * frame_s
+    out: dict[str, Optional[float]] = {}
+    if timeline is not None:
+        out["vad_misfire_rate"] = vad_misfire_rate(
+            vad_mask, timeline, duration_s, frame_s)
+        out["vad_recall_on_user_speech"] = vad_recall_on_user_speech(
+            vad_mask, timeline, duration_s, frame_s)
+    else:
+        out["vad_misfire_rate"] = None
+        out["vad_recall_on_user_speech"] = None
+    out["n_speech_starts_per_min"] = n_speech_starts_per_min(vad_mask, frame_s)
+    out["speech_ratio"]            = speech_ratio(vad_mask, frame_s)
+    out["mean_seg_duration"]       = mean_seg_duration(vad_mask, frame_s)
+    if smart_turn_predictions is not None:
+        out["smart_turn_complete_rate"] = smart_turn_complete_rate(smart_turn_predictions)
+        out["smart_turn_mean_probability"] = smart_turn_mean_probability(smart_turn_predictions)
+    else:
+        out["smart_turn_complete_rate"] = None
+        out["smart_turn_mean_probability"] = None
+    return out

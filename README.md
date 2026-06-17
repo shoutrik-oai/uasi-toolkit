@@ -1,44 +1,44 @@
-# `audio-usai`
+# `uasi-toolkit`
 
 **User-Audio Simulator Index** — one toolkit, two halves:
 
-1. **`audio-usai audit`** — measure whether your synthetic-voice user simulator
+1. **`uasi audit`** — measure whether your synthetic-voice user simulator
    behaves like real user audio on the audio front end of a streaming voice
    agent. Pass: safe to use as a regression source. Fail: structurally blind to
    the failure modes the agent will hit in production.
-2. **`audio-usai mimic`** — when audit fails, build a better simulator.
+2. **`uasi mimic`** — when audit fails, build a better simulator.
    Extracts signal characteristics from K real reference clips and biases
    synthesis to match, so generated audio sits inside the reference's
    distributions on both the signal layer and the front-end routing layer.
 
 If you ship a voice agent and validate it on regression tests where a persona
-script is rendered through a commercial TTS, **`audio-usai` tells you whether
+script is rendered through a commercial TTS, **`uasi-toolkit` tells you whether
 those tests predict deployed behaviour** — and gives you a path to fix the
 simulator when they don't.
 
 ## Install
 
 ```bash
-pip install audio-usai
+pip install uasi-toolkit
 ```
 
 Optional extras:
 
 ```bash
 # Full Layer 2 VAD ensemble + offline ASR
-pip install "audio-usai[ten-vad,whisper]"
+pip install "uasi-toolkit[ten-vad,whisper]"
 
 # Mimic-side telephony codec + high-quality vocoder
-pip install "audio-usai[codec,vocoder]"
+pip install "uasi-toolkit[codec,vocoder]"
 
 # Everything:
-pip install "audio-usai[all]"
+pip install "uasi-toolkit[all]"
 ```
 
 ## Audit your simulator
 
 ```bash
-audio-usai audit --sim /path/to/your_simulator/manifest.json
+uasi audit --sim /path/to/your_simulator/manifest.json
 ```
 
 `manifest.json` is a list of WAV files following the schema in
@@ -120,18 +120,18 @@ set is the only input that changes.
 
 ```bash
 # 1. Extract a profile from K real reference clips
-audio-usai mimic extract-profile \
+uasi mimic extract-profile \
     --real-ref ./real_interactions/manifest.json \
     --out      ./profile.json
 
 # 2. Apply the profile to a scenario template set (sessions 33-34)
-audio-usai mimic build \
+uasi mimic build \
     --real-ref ./real_interactions/manifest.json \
     --template ./scenario_templates/manifest.json \
     --out      ./generated/
 
 # 3. Audit the output against the same reference
-audio-usai audit \
+uasi audit \
     --sim       ./generated/manifest.json \
     --reference ./real_interactions/manifest.json
 ```
@@ -143,7 +143,7 @@ A successful mimic run produces `UASI-SAFE` on the audit step — Layer 1
 
 | Flavour | Reference set | Use case |
 |---|---|---|
-| **Generic** | bundled HVB-50 (the same as `audio-usai audit` default) | "Looks like generic call-centre audio". Reproducible release artefact. |
+| **Generic** | bundled HVB-50 (the same as `uasi audit` default) | "Looks like generic call-centre audio". Reproducible release artefact. |
 | **Specific** | K = 50-100 caller clips from a specific deployment | Per-deployment audit. Engineer provides their reference manifest. |
 
 See [docs/MIMIC_DESIGN.md](docs/MIMIC_DESIGN.md) for the full pipeline (profile
@@ -154,7 +154,7 @@ characteristics to a synthesis base.
 
 ## Reference
 
-If you use `audio-usai` in research, please cite the underlying paper:
+If you use `uasi-toolkit` in research, please cite the underlying paper:
 
 ```
 @inproceedings{anonymous2026uasi,

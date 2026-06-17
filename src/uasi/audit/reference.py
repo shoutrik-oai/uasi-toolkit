@@ -4,9 +4,9 @@ The default reference is Harper Valley Bank
 (https://github.com/cricketclub/gridspace-stanford-harper-valley), an open
 call-centre corpus released under CC-BY-4.0. We pull a stratified 50-clip
 caller-side sample to a local cache directory and emit a manifest in the
-audio-usai schema.
+uasi-toolkit schema.
 
-Local cache lives at `~/.cache/audio_usai/<dataset>/` so the download is
+Local cache lives at `~/.cache/uasi/<dataset>/` so the download is
 one-shot across multiple audits.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 HVB_REPO = "https://github.com/cricketclub/gridspace-stanford-harper-valley.git"
 CACHE_DIR = Path(os.environ.get("AUDIO_USAI_CACHE",
-                                 Path.home() / ".cache" / "audio_usai"))
+                                 Path.home() / ".cache" / "uasi"))
 SUPPORTED = {"hvb"}
 HVB_SAMPLE_SIZE = 50
 HVB_SAMPLE_SEED = 13
@@ -54,7 +54,7 @@ def _ensure_hvb() -> Path:
 
     repo_dir = cache / "repo"
     if not repo_dir.exists():
-        print(f"[audio-usai] cloning Harper Valley Bank into {repo_dir}...")
+        print(f"[uasi] cloning Harper Valley Bank into {repo_dir}...")
         subprocess.check_call([
             "git", "clone", "--depth", "1", HVB_REPO, str(repo_dir),
         ])
@@ -95,7 +95,7 @@ def _ensure_hvb() -> Path:
         for p in picks
     ]
     manifest = {
-        "name": "hvb_audio_usai_reference_50",
+        "name": "hvb_uasi_reference_50",
         "source": HVB_REPO,
         "license": "CC-BY-4.0",
         "selection_strategy": (
@@ -107,5 +107,5 @@ def _ensure_hvb() -> Path:
         "samples": samples,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2))
-    print(f"[audio-usai] HVB reference manifest -> {manifest_path}")
+    print(f"[uasi] HVB reference manifest -> {manifest_path}")
     return manifest_path

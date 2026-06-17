@@ -137,8 +137,53 @@ class Report:
 # Per-clip computation
 # ----------------------------------------------------------------------------
 
+_REQUIRED_SAMPLE_FIELDS = ("wav_path",)
+
+
+def _validate_manifest(manifest: dict, source: Path) -> dict:
+    """Validate against the schema documented in docs/MANIFEST.md.
+
+    Raises ValueError with a pointer to the schema doc on any structural
+    problem, so the user sees a real error rather than a silent 0-clip run.
+    """
+    if not isinstance(manifest, dict):
+        raise ValueError(
+            f"{source}: manifest must be a JSON object with a 'samples' list "
+            f"(see docs/MANIFEST.md). Got top-level type {type(manifest).__name__}."
+        )
+    samples = manifest.get("samples")
+    if samples is None:
+        raise ValueError(
+            f"{source}: manifest is missing the required 'samples' field "
+            f"(see docs/MANIFEST.md)."
+        )
+    if not isinstance(samples, list):
+        raise ValueError(
+            f"{source}: 'samples' must be a JSON list "
+            f"(see docs/MANIFEST.md). Got type {type(samples).__name__}."
+        )
+    if len(samples) == 0:
+        raise ValueError(
+            f"{source}: 'samples' is empty. At least 1 clip is required; "
+            f"50 is recommended (see docs/MANIFEST.md)."
+        )
+    for i, s in enumerate(samples):
+        if not isinstance(s, dict):
+            raise ValueError(
+                f"{source}: samples[{i}] is not a JSON object "
+                f"(see docs/MANIFEST.md)."
+            )
+        for field in _REQUIRED_SAMPLE_FIELDS:
+            if not s.get(field):
+                raise ValueError(
+                    f"{source}: samples[{i}] is missing required field "
+                    f"'{field}' (see docs/MANIFEST.md)."
+                )
+    return manifest
+
+
 def _load_manifest(p: Path) -> dict:
-    return json.loads(p.read_text())
+    return _validate_manifest(json.loads(p.read_text()), p)
 
 
 def _per_clip_compute(samples_list: list[dict], available_vads: list[str]):
@@ -210,11 +255,11 @@ def audit_simulator(sim_manifest, reference=None) -> Report:
     ref_samples = ref.get("samples") or []
 
     available_vads = get_available_vads()
-    print(f"[audio-usai] VAD ensemble: {available_vads}")
+    print(f"[uasi] VAD ensemble: {available_vads}")
 
-    print(f"[audio-usai] per-clip metrics on {len(sim_samples)} sim clips...")
+    print(f"[uasi] per-clip metrics on {len(sim_samples)} sim clips...")
     sim_l1, sim_l2 = _per_clip_compute(sim_samples, available_vads)
-    print(f"[audio-usai] per-clip metrics on {len(ref_samples)} reference clips...")
+    print(f"[uasi] per-clip metrics on {len(ref_samples)} reference clips...")
     ref_l1, ref_l2 = _per_clip_compute(ref_samples, available_vads)
 
     metrics: list[MetricResult] = []
